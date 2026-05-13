@@ -1,0 +1,57 @@
+{
+  "name": "@qelos/testai",
+  "version": "0.0.0",
+  "description": "Testing utilities for AI-related developer artifacts: skills, MCP servers, tools, and related integrations. Framework-agnostic consumption (Jest, Vitest, Node test runner, etc.).",
+  "keywords": [
+    "testing",
+    "ai",
+    "mcp",
+    "skills",
+    "jest",
+    "vitest",
+    "node-test"
+  ],
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qelos/testai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qelos/testai/issues"
+  },
+  "homepage": "https://github.com/qelos/testai#readme",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "clean": "rm -rf dist",
+    "lint": "eslint .",
+    "prepublishOnly": "npm run check",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/package.test.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

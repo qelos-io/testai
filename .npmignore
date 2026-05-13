@@ -1,0 +1,26 @@
+# When this file exists, npm does not apply .gitignore for packing — replicate critical
+# ignores here so a loosened `files` field does not ship junk.
+
+node_modules/
+coverage/
+.nyc_output/
+*.log
+.DS_Store
+.env
+.env.*
+
+# Source & tests (publishable output is only `dist/` per package.json `files`)
+src/
+test/
+**/*.test.ts
+
+# Tooling & CI
+.github/
+.git/
+.vscode/
+.idea/
+.cursor/
+
+tsconfig.json
+tsconfig.*.json
+eslint.config.js
