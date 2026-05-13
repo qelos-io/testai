@@ -5,5 +5,7 @@ dist/
 .env
 .env.*
 .env.aidev
-*.aidev.json
 .aidev/assets/
+*.aidev.json
+*.aidev.tasks.json
+*.aidev.task.json
