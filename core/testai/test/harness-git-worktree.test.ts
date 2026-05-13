@@ -41,7 +41,7 @@ describe("harness-git-worktree", () => {
       { added: ["a.css"], modified: [], removed: [] },
       { added: ["b.ts"], modified: ["a.css"], removed: [] },
     );
-    assert.deepEqual(m.added.sort(), ["a.css", "b.ts"].sort());
+    assert.deepEqual([...m.added].sort(), ["a.css", "b.ts"].sort());
     assert.deepEqual(m.modified, ["a.css"]);
   });
 

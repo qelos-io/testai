@@ -49,12 +49,10 @@ describe("e2e wiring (no network)", () => {
       mcp: [figma],
       skills: [FIGMA_SKILL],
     });
-    console.log('created testing ai env')
     try {
       figma.tools.generate_figma_design.reset();
       figma.tools.generate_figma_design.mockImplementation(
         () => {
-          console.log('generate_figma_design called')
           return {
             design: {
               // mock css content
@@ -90,7 +88,6 @@ describe("e2e wiring (no network)", () => {
           };
         },
       );
-      console.log('figma tool mocked')
       const result = await env.query(
         "use the figma-to-css skill",
       );
@@ -101,7 +98,6 @@ describe("e2e wiring (no network)", () => {
       assert.equal(figma.tools.generate_figma_design.callCount, 1);
     } finally {
       await env.dispose();
-      console.log('testing ai env disposed')
     }
   });
 

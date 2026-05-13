@@ -175,11 +175,7 @@ function resolveHarnessQueryTimeoutMs(
   );
 }
 
-function isHarnessQueryAbortLike(
-  err: unknown,
-  controller: AbortController | undefined,
-): boolean {
-  if (controller?.signal.aborted) return true;
+function isHarnessQueryAbortLike(err: unknown): boolean {
   if (err instanceof AbortError) return true;
   return (
     typeof err === "object" &&
@@ -320,12 +316,13 @@ export async function runClaudeHarnessQuery(params: {
     };
 
     const buildStallDiagnostics = (
+      ms: number,
       reason: "timeout_or_abort" | "no_terminal_result",
       underlying?: unknown,
     ): string =>
       formatHarnessQueryStallDiagnostics({
         reason,
-        timeoutMs: timeoutMs ?? 0,
+        timeoutMs: ms,
         cwd: params.cwd,
         modelLabel: model ?? "default",
         anthropicBaseUrl:
@@ -364,21 +361,17 @@ export async function runClaudeHarnessQuery(params: {
           const reason = abortController?.signal.aborted
             ? "timeout_or_abort"
             : "no_terminal_result";
-          throw new Error(buildStallDiagnostics(reason), {
-            cause:
-              reason === "timeout_or_abort"
-                ? new DOMException("Aborted", "AbortError")
-                : undefined,
-          });
+          throw new Error(buildStallDiagnostics(timeoutMs, reason));
         }
       } catch (err) {
         if (
           timeoutMs !== undefined &&
-          isHarnessQueryAbortLike(err, abortController)
+          (isHarnessQueryAbortLike(err) || abortController?.signal.aborted)
         ) {
-          throw new Error(buildStallDiagnostics("timeout_or_abort", err), {
-            cause: err instanceof Error ? err : undefined,
-          });
+          throw new Error(
+            buildStallDiagnostics(timeoutMs, "timeout_or_abort", err),
+            { cause: err instanceof Error ? err : undefined },
+          );
         }
         throw err;
       }
