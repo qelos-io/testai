@@ -10,7 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      # Token alone is not enough for OpenRouter (and similar): without ANTHROPIC_BASE_URL the
+      # harness sends the key to api.anthropic.com and the gateway key is rejected as invalid.
       TESTAI_CLAUDE_TOKEN: ${{ secrets.TESTAI_CLAUDE_TOKEN }}
+      ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      CLAUDE_MODEL: ${{ secrets.CLAUDE_MODEL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
