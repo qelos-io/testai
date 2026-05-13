@@ -265,6 +265,16 @@ export async function runClaudeHarnessQuery(params: {
     params.agent.options.model,
   );
 
+  const timeoutMs = resolveHarnessQueryTimeoutMs(params.queryTimeoutMs);
+  let abortController: AbortController | undefined;
+  let abortTimer: ReturnType<typeof setTimeout> | undefined;
+  if (timeoutMs !== undefined) {
+    abortController = new AbortController();
+    abortTimer = setTimeout(() => {
+      abortController!.abort();
+    }, timeoutMs);
+  }
+
   const useGitWorktree = isTestaiManagedTempCwd(params.cwd);
   if (useGitWorktree) {
     try {
@@ -295,6 +305,7 @@ export async function runClaudeHarnessQuery(params: {
   try {
     const queryOptions: Options = {
       cwd: params.cwd,
+      ...(abortController ? { abortController } : {}),
       ...(useGitWorktree
         ? {
             permissionMode: "bypassPermissions" as const,
@@ -308,28 +319,71 @@ export async function runClaudeHarnessQuery(params: {
       ...(sdkSkillNames ? { skills: sdkSkillNames } : {}),
     };
 
+    const buildStallDiagnostics = (
+      reason: "timeout_or_abort" | "no_terminal_result",
+      underlying?: unknown,
+    ): string =>
+      formatHarnessQueryStallDiagnostics({
+        reason,
+        timeoutMs: timeoutMs ?? 0,
+        cwd: params.cwd,
+        modelLabel: model ?? "default",
+        anthropicBaseUrl:
+          typeof baseUrl === "string" ? baseUrl : undefined,
+        thirdPartyGateway: isThirdParty,
+        hasToken: Boolean(token),
+        traceTail: trace.slice(-12),
+        underlying,
+      });
+
     const q = query({ prompt: fullPrompt, options: queryOptions });
+    let gotSuccessResult = false;
     try {
-      for await (const msg of q) {
-        trace.push(encodeSdkTraceLine(msg));
-        if (isFilesPersisted(msg)) {
-          recordPersisted(msg.files.map((f) => f.filename));
-        }
-        if (msg.type === "result") {
-          if (msg.subtype === "success") {
-            responseText = (msg as SDKResultSuccess).result ?? "";
-          } else {
-            const err = msg as {
-              subtype: string;
-              errors?: readonly string[];
-            };
-            throw new Error(
-              `Claude agent query failed (${err.subtype}): ${err.errors?.join("; ") ?? "no details"}`,
-            );
+      try {
+        for await (const msg of q) {
+          trace.push(encodeSdkTraceLine(msg));
+          if (isFilesPersisted(msg)) {
+            recordPersisted(msg.files.map((f) => f.filename));
+          }
+          if (msg.type === "result") {
+            if (msg.subtype === "success") {
+              responseText = (msg as SDKResultSuccess).result ?? "";
+              gotSuccessResult = true;
+            } else {
+              const err = msg as {
+                subtype: string;
+                errors?: readonly string[];
+              };
+              throw new Error(
+                `Claude agent query failed (${err.subtype}): ${err.errors?.join("; ") ?? "no details"}`,
+              );
+            }
           }
         }
+        if (timeoutMs !== undefined && !gotSuccessResult) {
+          const reason = abortController?.signal.aborted
+            ? "timeout_or_abort"
+            : "no_terminal_result";
+          throw new Error(buildStallDiagnostics(reason), {
+            cause:
+              reason === "timeout_or_abort"
+                ? new DOMException("Aborted", "AbortError")
+                : undefined,
+          });
+        }
+      } catch (err) {
+        if (
+          timeoutMs !== undefined &&
+          isHarnessQueryAbortLike(err, abortController)
+        ) {
+          throw new Error(buildStallDiagnostics("timeout_or_abort", err), {
+            cause: err instanceof Error ? err : undefined,
+          });
+        }
+        throw err;
       }
     } finally {
+      if (abortTimer !== undefined) clearTimeout(abortTimer);
       q.close();
     }
 
