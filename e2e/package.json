@@ -1,0 +1,26 @@
+{
+  "name": "@testingai/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-end smoke: compose @testingai/testai with presets, MCP stubs, and optional live API checks.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pretest": "npm run build -w @testingai/testai -w @testingai/pkg-react -w @testingai/pkg-nuxt -w @testingai/mcp-figma",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@testingai/mcp-figma": "0.0.0",
+    "@testingai/pkg-nuxt": "0.0.0",
+    "@testingai/pkg-react": "0.0.0",
+    "@testingai/testai": "0.0.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

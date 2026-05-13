@@ -1,0 +1,10 @@
+services:
+  app:
+    container_name: fastapi-pytest-poetry-docker
+    build:
+      context: .
+      dockerfile: Dockerfile
+      tags:
+        - "fastapi-pytest-poetry-docker"
+    ports:
+      - "8000:80"

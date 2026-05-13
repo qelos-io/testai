@@ -1,50 +1,22 @@
 {
-  "name": "@qelos/testai",
-  "version": "0.0.0",
-  "description": "Testing utilities for AI-related developer artifacts: skills, MCP servers, tools, and related integrations. Framework-agnostic consumption (Jest, Vitest, Node test runner, etc.).",
-  "keywords": [
-    "testing",
-    "ai",
-    "mcp",
-    "skills",
-    "jest",
-    "vitest",
-    "node-test"
-  ],
-  "license": "MIT",
-  "author": "",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/qelos/testai.git"
-  },
-  "bugs": {
-    "url": "https://github.com/qelos/testai/issues"
-  },
-  "homepage": "https://github.com/qelos/testai#readme",
+  "name": "@testingai/workspace",
+  "private": true,
+  "description": "Monorepo: core (@testingai/testai), MCP stubs (@testingai/mcp-*), preset projects (@testingai/pkg-*).",
   "type": "module",
-  "sideEffects": false,
+  "workspaces": ["core/*", "mcp/*", "projects/*", "docs", "e2e"],
   "engines": {
     "node": ">=20"
   },
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run build --workspace=@testingai/pkg-react && npm run build --workspace=@testingai/pkg-nuxt && npm run build --workspace=@testingai/pkg-fastapi",
+    "clean": "rm -rf core/*/dist mcp/*/dist projects/*/dist",
+    "lint": "eslint core mcp projects e2e",
+    "typecheck": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run test --workspaces --if-present",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "clean": "rm -rf dist",
-    "lint": "eslint .",
-    "prepublishOnly": "npm run check",
-    "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/package.test.ts"
+    "docs:dev": "npm run dev --workspace=@testingai/docs",
+    "docs:build": "npm run build --workspace=@testingai/docs",
+    "docs:preview": "npm run preview --workspace=@testingai/docs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

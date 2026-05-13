@@ -1,0 +1,20 @@
+/**
+ * TestAI docs — calm teal accent, readable contrast.
+ */
+:root {
+  --vp-c-brand-1: #0d9488;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #2dd4bf;
+  --vp-c-brand-soft: rgba(13, 148, 136, 0.14);
+}
+
+.VPHero .heading .name {
+  background: linear-gradient(120deg, var(--vp-c-brand-1) 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPHero .image-bg {
+  opacity: 0.35;
+}

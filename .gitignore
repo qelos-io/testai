@@ -4,8 +4,13 @@ dist/
 .DS_Store
 .env
 .env.*
+!.env.example
 .env.aidev
 .aidev/assets/
 *.aidev.json
 *.aidev.tasks.json
 *.aidev.task.json
+
+# VitePress (docs site)
+docs/.vitepress/cache/
+docs/.vitepress/dist/
