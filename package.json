@@ -11,7 +11,7 @@
     "build": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run build --workspace=@testingai/pkg-react && npm run build --workspace=@testingai/pkg-nuxt && npm run build --workspace=@testingai/pkg-fastapi",
     "clean": "rm -rf core/*/dist mcp/*/dist projects/*/dist",
     "lint": "eslint core mcp projects e2e",
-    "typecheck": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run build --workspace=@testingai/pkg-react && npm run build --workspace=@testingai/pkg-nuxt && npm run typecheck --workspaces --if-present",
     "test": "npm run build --workspace=@testingai/testai && npm run build --workspace=@testingai/mcp-datadog && npm run build --workspace=@testingai/mcp-slack && npm run build --workspace=@testingai/mcp-figma && npm run build --workspace=@testingai/mcp-linear && npm run test --workspaces --if-present",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "docs:dev": "npm run dev --workspace=@testingai/docs",
