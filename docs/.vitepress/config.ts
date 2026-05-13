@@ -14,6 +14,10 @@ export default defineConfig({
       { text: "Guide", link: "/guide/getting-started" },
       { text: "MCP", link: "/guide/mcp-stubs" },
       { text: "Preset projects", link: "/guide/preset-projects" },
+      {
+        text: "GitHub",
+        link: "https://github.com/qelos-io/testai",
+      },
     ],
     sidebar: [
       {
@@ -44,7 +48,7 @@ export default defineConfig({
     socialLinks: [
       {
         icon: "github",
-        link: "https://github.com/testingai/testai",
+        link: "https://github.com/qelos-io/testai",
       },
     ],
     footer: {

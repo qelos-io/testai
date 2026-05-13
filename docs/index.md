@@ -35,5 +35,6 @@ features:
 <div class="vp-doc__container" style="max-width: 960px; margin: 2rem auto 4rem; padding: 0 24px; text-align: center;">
   <p style="color: var(--vp-c-text-2); font-size: 1.05rem; line-height: 1.7;">
     The library is evolving: preset factories currently allocate temp directories and return a stable <code>TestProject</code> handle; full clone, skill sync, and harness execution are on the roadmap — the public API is already shaped for that future.
+    <a href="https://github.com/qelos-io/testai" style="display: inline-block; margin-top: 0.75rem;">Source on GitHub →</a>
   </p>
 </div>
