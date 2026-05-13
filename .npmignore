@@ -24,3 +24,7 @@ test/
 tsconfig.json
 tsconfig.*.json
 eslint.config.js
+.env
+.env.aidev
+*.aidev.json
+.aidev/assets/
