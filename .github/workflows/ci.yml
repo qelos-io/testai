@@ -23,5 +23,11 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
-      - name: Lint, typecheck, test (including e2e)
-        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm run test
+      - name: Build
+        run: npm run build
