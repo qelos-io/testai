@@ -18,7 +18,7 @@ const FIGMA_SKILL = {
     "use figma mcp generate_figma_design and store it as design.css file in root project directory",
 } as const;
 
-describe("e2e wiring (no network)", () => {
+describe("basic e2e", () => {
   it("composes React preset + TestAI and placeholder query", async () => {
     const project = reactProject();
     const env = await TestAI.createTestingEnv({ project });

@@ -184,6 +184,64 @@ function isHarnessQueryAbortLike(err: unknown): boolean {
   );
 }
 
+/** Node / libuv errno values commonly surfaced when the network is down or flaky. */
+const RETRYABLE_ERRNO_CODES = new Set([
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "ENOTFOUND",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "EAI_AGAIN",
+  "ECONNABORTED",
+]);
+
+function errnoCodeOf(value: unknown): string | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const code = (value as { code?: unknown }).code;
+  return typeof code === "string" ? code : undefined;
+}
+
+function walkRelatedErrors(root: unknown, visit: (e: unknown) => void): void {
+  const stack: unknown[] = [root];
+  const seen = new Set<unknown>();
+  while (stack.length > 0) {
+    const cur = stack.pop();
+    if (cur === undefined || cur === null || seen.has(cur)) continue;
+    seen.add(cur);
+    visit(cur);
+    if (cur instanceof Error && cur.cause !== undefined) {
+      stack.push(cur.cause);
+    }
+    if (
+      typeof cur === "object" &&
+      cur !== null &&
+      "errors" in cur &&
+      Array.isArray((cur as AggregateError).errors)
+    ) {
+      for (const e of (cur as AggregateError).errors) stack.push(e);
+    }
+  }
+}
+
+/**
+ * Whether {@link runClaudeHarnessQuery} failed in a way that may succeed on retry (timeout/abort
+ * or transient network). Used by `TestAI.createTestingEnv` query retries.
+ */
+export function isRetryableHarnessQueryError(err: unknown): boolean {
+  let retryable = false;
+  walkRelatedErrors(err, (e) => {
+    if (isHarnessQueryAbortLike(e)) retryable = true;
+    const code = errnoCodeOf(e);
+    if (code !== undefined && RETRYABLE_ERRNO_CODES.has(code)) retryable = true;
+  });
+  if (retryable) return true;
+  if (err instanceof Error) {
+    if (err.message.startsWith("TestAI harness Claude query aborted after")) return true;
+  }
+  return false;
+}
+
 /**
  * Human-readable context when a harness `query()` hits `TESTAI_HARNESS_QUERY_TIMEOUT_MS` or the
  * SDK aborts. Exported for unit tests.

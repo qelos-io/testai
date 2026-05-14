@@ -100,6 +100,23 @@ describe("TestAI public surface", () => {
     }
   });
 
+  it("createTestingEnv rejects invalid queryMaxAttempts", async () => {
+    await assert.rejects(
+      TestAI.createTestingEnv({
+        project: createProject(process.cwd()),
+        queryMaxAttempts: 0,
+      }),
+      /queryMaxAttempts must be a positive integer/,
+    );
+    await assert.rejects(
+      TestAI.createTestingEnv({
+        project: createProject(process.cwd()),
+        queryMaxAttempts: 1.5,
+      }),
+      /queryMaxAttempts must be a positive integer/,
+    );
+  });
+
   it("MCP tool stubs track calls for assertions", async () => {
     const logs = datadog.tools.search_datadog_logs;
     logs("a");

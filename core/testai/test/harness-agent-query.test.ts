@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { formatHarnessQueryStallDiagnostics } from "../src/harness-agent-query.js";
+import {
+  formatHarnessQueryStallDiagnostics,
+  isRetryableHarnessQueryError,
+} from "../src/harness-agent-query.js";
 
 describe("harness-agent-query diagnostics", () => {
   it("formatHarnessQueryStallDiagnostics includes connection context and trace tail", () => {
@@ -43,5 +46,54 @@ describe("harness-agent-query diagnostics", () => {
     assert.match(msg, /\(unset\)/);
     assert.match(msg, /third-party Anthropic-compatible URL: no/);
     assert.match(msg, /API token present.*: no/);
+  });
+});
+
+describe("isRetryableHarnessQueryError", () => {
+  it("returns true for harness timeout stall message", () => {
+    assert.equal(
+      isRetryableHarnessQueryError(
+        new Error(
+          "TestAI harness Claude query aborted after 1ms.\nAdjust with…",
+        ),
+      ),
+      true,
+    );
+  });
+
+  it("returns true for AbortError and errno in cause / aggregate", () => {
+    assert.equal(
+      isRetryableHarnessQueryError(Object.assign(new Error("x"), { name: "AbortError" })),
+      true,
+    );
+    const net = Object.assign(new Error("connect"), { code: "ECONNRESET" });
+    assert.equal(isRetryableHarnessQueryError(net), true);
+    assert.equal(
+      isRetryableHarnessQueryError(
+        new Error("wrapper", { cause: Object.assign(new Error(), { code: "ENOTFOUND" }) }),
+      ),
+      true,
+    );
+    assert.equal(
+      isRetryableHarnessQueryError(
+        new AggregateError(
+          [Object.assign(new Error(), { code: "ETIMEDOUT" })],
+          "fetch failed",
+        ),
+      ),
+      true,
+    );
+  });
+
+  it("returns false for non-retryable failures", () => {
+    assert.equal(isRetryableHarnessQueryError(new Error("Missing Claude API token")), false);
+    assert.equal(
+      isRetryableHarnessQueryError(
+        new Error(
+          "TestAI harness Claude query ended without a result after 5000ms.",
+        ),
+      ),
+      false,
+    );
   });
 });

@@ -1,6 +1,9 @@
 import { claudeCode } from "./agents/claude-code.js";
 import type { Agent } from "./agents/types.js";
-import { runClaudeHarnessQuery } from "./harness-agent-query.js";
+import {
+  isRetryableHarnessQueryError,
+  runClaudeHarnessQuery,
+} from "./harness-agent-query.js";
 import {
   isTestaiManagedTempCwd,
   materializeClaudeProjectLayout,
@@ -18,6 +21,11 @@ export interface CreateTestingEnvOptions {
    * error. When omitted, uses non-zero `TESTAI_HARNESS_QUERY_TIMEOUT_MS` if set in the environment.
    */
   queryTimeoutMs?: number;
+  /**
+   * Maximum attempts for {@link TestingEnv.query} when the harness hits a timeout/abort or a
+   * transient network failure. Defaults to `3`.
+   */
+  queryMaxAttempts?: number;
   skills?: readonly unknown[];
   mcp?: readonly McpServerStub[];
   /**
@@ -56,6 +64,17 @@ async function createTestingEnv(
 ): Promise<TestingEnv> {
   const agent = options.agent ?? defaultAgent();
   const mcp = options.mcp ?? [];
+  const queryMaxAttempts =
+    options.queryMaxAttempts === undefined ? 3 : options.queryMaxAttempts;
+  if (
+    !Number.isInteger(queryMaxAttempts) ||
+    !Number.isFinite(queryMaxAttempts) ||
+    queryMaxAttempts < 1
+  ) {
+    throw new Error(
+      "CreateTestingEnvOptions.queryMaxAttempts must be a positive integer.",
+    );
+  }
 
   const hasLayoutItems =
     (options.skills?.length ?? 0) > 0 ||
@@ -98,14 +117,25 @@ async function createTestingEnv(
           `Unsupported agent kind for harness query: ${String(agent.kind)}`,
         );
       }
-      return await runClaudeHarnessQuery({
-        agent,
-        cwd: options.project.cwd,
-        mcp,
-        skills: skillsForHarness,
-        prompt,
-        queryTimeoutMs: options.queryTimeoutMs,
-      });
+      let lastErr: unknown;
+      for (let attempt = 1; attempt <= queryMaxAttempts; attempt++) {
+        try {
+          return await runClaudeHarnessQuery({
+            agent,
+            cwd: options.project.cwd,
+            mcp,
+            skills: skillsForHarness,
+            prompt,
+            queryTimeoutMs: options.queryTimeoutMs,
+          });
+        } catch (err) {
+          lastErr = err;
+          const retry =
+            attempt < queryMaxAttempts && isRetryableHarnessQueryError(err);
+          if (!retry) throw err;
+        }
+      }
+      throw lastErr;
     },
   };
 }
