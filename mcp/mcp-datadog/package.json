@@ -1,6 +1,6 @@
 {
   "name": "@testingai/mcp-datadog",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Call-tracking stubs for Datadog MCP tools (mirrors docs.datadoghq.com MCP catalog).",
   "type": "module",
   "sideEffects": false,

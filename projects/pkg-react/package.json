@@ -1,6 +1,6 @@
 {
   "name": "@testingai/pkg-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React fixture preset for @testingai/testai (see `stub/` vendored Vite + Vitest app).",
   "type": "module",
   "sideEffects": false,

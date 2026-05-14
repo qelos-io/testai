@@ -1,6 +1,6 @@
 {
   "name": "@testingai/testai",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Testing utilities for AI-related developer artifacts: agents, projects, skills, and harness composition. Framework-agnostic consumption (Jest, Vitest, Node test runner, etc.).",
   "keywords": [
     "testing",

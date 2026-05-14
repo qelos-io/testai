@@ -1,6 +1,6 @@
 {
   "name": "@testingai/mcp-slack",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Call-tracking stubs for Slack MCP tools (mcp.slack.com surface).",
   "type": "module",
   "sideEffects": false,

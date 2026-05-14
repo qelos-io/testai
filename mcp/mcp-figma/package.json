@@ -1,6 +1,6 @@
 {
   "name": "@testingai/mcp-figma",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Call-tracking stubs for Figma MCP tools (remote server catalog).",
   "type": "module",
   "sideEffects": false,

@@ -1,6 +1,6 @@
 {
   "name": "@testingai/pkg-nuxt",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Nuxt fixture preset for @testingai/testai (see `stub/` vendored Nuxt 3 starter + Vitest).",
   "type": "module",
   "sideEffects": false,

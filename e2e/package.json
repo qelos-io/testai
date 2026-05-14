@@ -1,6 +1,6 @@
 {
   "name": "@testingai/e2e",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "End-to-end smoke: compose @testingai/testai with presets, MCP stubs, and optional live API checks.",
   "type": "module",

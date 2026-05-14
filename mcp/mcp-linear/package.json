@@ -1,6 +1,6 @@
 {
   "name": "@testingai/mcp-linear",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Call-tracking stubs for Linear MCP tools (issues, projects, documents).",
   "type": "module",
   "sideEffects": false,
