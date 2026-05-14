@@ -59,6 +59,6 @@
     "clean": "rm -rf dist",
     "prepublishOnly": "npm run build && npm run typecheck && npm run test",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.ts\""
+    "test": "node --import tsx --test test/*.test.ts"
   }
 }

@@ -20,7 +20,7 @@
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.ts\""
+    "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@testingai/testai": "0.0.0"
