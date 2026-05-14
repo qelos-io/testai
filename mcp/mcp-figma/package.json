@@ -23,6 +23,6 @@
     "test": "node --import tsx --test test/*.test.ts"
   },
   "dependencies": {
-    "@testingai/testai": "0.0.0"
+    "@testingai/testai": "0.1.0"
   }
 }

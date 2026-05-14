@@ -13,10 +13,10 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@testingai/mcp-figma": "0.0.0",
-    "@testingai/pkg-nuxt": "0.0.0",
-    "@testingai/pkg-react": "0.0.0",
-    "@testingai/testai": "0.0.0"
+    "@testingai/mcp-figma": "0.1.0",
+    "@testingai/pkg-nuxt": "0.1.0",
+    "@testingai/pkg-react": "0.1.0",
+    "@testingai/testai": "0.1.0"
   },
   "devDependencies": {
     "dotenv": "^16.4.5",

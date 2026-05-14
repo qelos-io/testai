@@ -52,7 +52,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@testingai/mcp-datadog": "0.0.0"
+    "@testingai/mcp-datadog": "*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
