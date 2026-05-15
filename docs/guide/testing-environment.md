@@ -1,3 +1,7 @@
+---
+description: TestAI.createTestingEnv options—project, agent, mcp stubs, skills, commands, and multi-agent fields for composing a test harness.
+---
+
 # Testing environment
 
 **`TestAI.createTestingEnv`** is the NestJS-style composition root: you pass a **`project`**, and optionally **`agent`**, **`mcp`**, **`skills`**, **`commands`**, or multiple **`agents`** (reserved).

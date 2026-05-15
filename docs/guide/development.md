@@ -1,3 +1,7 @@
+---
+description: Root npm scripts for build, test, lint, typecheck, docs—how to run and ship the TestAI monorepo locally.
+---
+
 # Development
 
 Commands are defined at the **workspace root** `package.json`.

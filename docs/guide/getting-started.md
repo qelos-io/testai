@@ -1,3 +1,7 @@
+---
+description: Compose a testing environment with a project on disk and optional MCP stubs—the smallest useful TestAI patterns in TypeScript.
+---
+
 # Getting started
 
 This page walks through the smallest useful patterns: compose a **testing environment** with a **project** and optional **MCP stubs**.

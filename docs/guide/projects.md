@@ -1,3 +1,7 @@
+---
+description: createProject, createPresetProject, and TestProject—cwd, stack kind, and query entrypoints for TestAI workspace fixtures.
+---
+
 # Projects & fixtures
 
 A **`TestProject`** is the handle your tests and harness use for **cwd**, **stack kind**, and **query** entrypoints.

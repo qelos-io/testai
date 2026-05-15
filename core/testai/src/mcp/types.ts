@@ -18,6 +18,8 @@ export type McpToolMap = Record<string, MockCallable>;
 export interface McpServerStub {
   readonly id: string;
   readonly tools: McpToolMap;
+  /** Clear call history, implementations, and mock return values for every tool on this server. */
+  resetAll(): void;
 }
 
 export interface CreateMcpOptions {

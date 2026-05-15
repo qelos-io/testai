@@ -103,4 +103,32 @@ describe("McpToolMap proxy (defineMcpStub / createMcp)", () => {
     assert.equal(stub.tools.default_tool(), "hi");
     stub.tools.default_tool.toBeCalled(1);
   });
+
+  it("resetAll() clears every seeded tool (defineMcpStub)", () => {
+    const stub = defineMcpStub("demo", ["foo", "bar"]);
+    stub.tools.foo.mockReturnValue(1);
+    stub.tools.bar("x");
+    stub.resetAll();
+    assert.equal(stub.tools.bar.callCount, 0);
+    assert.equal(stub.tools.foo(), undefined);
+    stub.tools.foo.toBeCalled(1);
+    stub.tools.bar.toBeCalled(0);
+  });
+
+  it("resetAll() applies to tools added on the Proxy at runtime", () => {
+    const stub = defineMcpStub("demo", ["a"]);
+    (stub.tools as Record<string, unknown>).b = () => 1;
+    stub.tools.b();
+    stub.resetAll();
+    stub.tools.b.toBeCalled(0);
+  });
+
+  it("createMcp exposes resetAll", () => {
+    const a = createMockCallable("x.a");
+    const stub = createMcp({ id: "x", tools: { a } });
+    stub.tools.a();
+    stub.resetAll();
+    stub.tools.a.toBeCalled(0);
+    assert.equal(stub.tools.a(), undefined);
+  });
 });

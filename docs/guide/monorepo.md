@@ -1,3 +1,7 @@
+---
+description: TestAI npm workspaces layout—core, mcp-*, pkg-* packages, docs site at testingai.ai, and publishing notes.
+---
+
 # Monorepo layout
 
 The GitHub repository is a **npm workspaces** monorepo. Paths below are relative to the repo root.

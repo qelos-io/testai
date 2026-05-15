@@ -1,5 +1,6 @@
 ---
 layout: home
+description: Compose agents, workspace fixtures, and MCP stubs in TypeScript for Vitest, Jest, Node test runner, BDD, and other runners—framework-agnostic test harnesses for AI-native codebases.
 
 hero:
   name: TestAI

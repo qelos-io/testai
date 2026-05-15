@@ -50,7 +50,7 @@ describe("basic e2e", () => {
       skills: [FIGMA_SKILL],
     });
     try {
-      figma.tools.generate_figma_design.reset();
+      figma.resetAll();
       figma.tools.generate_figma_design.mockImplementation(
         () => {
           return {
@@ -112,6 +112,7 @@ describe("basic e2e", () => {
       assert.equal(env.project.kind, "nuxt");
       assert.equal(env.mcp.length, 1);
       assert.equal(env.mcp[0]?.id, "figma");
+      figma.resetAll();
 
       const result = await env.query(
         "placeholder prompt until harness runs agent",

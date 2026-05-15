@@ -1,3 +1,7 @@
+---
+description: Mock MCP servers for tests—Datadog, Slack, Figma, Linear stubs, tool catalogs, and asserting which tools were invoked without network I/O.
+---
+
 # Vendor MCP stubs
 
 **`createMcp`**, **`defineMcpStub`**, **`createMockCallable`**, and MCP types live in **`@testingai/testai`** (and the **`@testingai/testai/mcp`** export). Each **`@testingai/mcp-*`** package ships a ready-made **`McpServerStub`** whose **`tools`** keys mirror that vendor’s MCP tool catalog (call-tracking only — no network I/O).
@@ -33,6 +37,7 @@ await env.dispose();
 
 Each tool is a **`MockCallable`**: you can assert with **`.callCount`**, **`.calls`**, **`.toBeCalled(n)`**, and **`.reset()`**.
 
+- **`stub.resetAll()`** — resets **every** tool on that MCP server in one call (same as per-tool **`reset()`** on each slot: clears call history, **`mockImplementation`**, and **`mockReturnValue`**). Use this between tests or examples when the stub is module-singleton state (e.g. **`figma`** from **`@testingai/mcp-figma`**).
 - **`mockImplementation(fn)`** / **`mockReturnValue(value)`** — set what the stub returns when the agent invokes the tool. The harness forwards that value to the model (JSON text by default, or pass through an object that already has MCP **`content`**).
 - **Direct assignment** — **`stub.tools.some_tool = (args) => ({ ... })`** is supported at **runtime** via a Proxy (the underlying mock object stays the same so assertions keep working). TypeScript’s index signature cannot type plain-function assignment; prefer **`mockImplementation`** in TS, or cast **`stub.tools as Record<string, unknown>`** if you want assignment style.
 

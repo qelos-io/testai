@@ -1,3 +1,7 @@
+---
+description: "@testingai/pkg-react, pkg-nuxt, pkg-fastapi—preset TestProject factories for React, Nuxt, and FastAPI fixtures without passing cwd."
+---
+
 # Preset projects (`@testingai/pkg-*`)
 
 **Preset** packages ship **zero-argument factories** that return a **`TestProject`** for a given stack. They wrap **`createPresetProject({ kind })`** so your tests do not pass **`cwd`** in the public API.

@@ -1,4 +1,5 @@
 import { createMockCallable } from "./mock-callable.js";
+import { createResetAllHandler } from "./reset-all-tools.js";
 import { createToolMapProxy } from "./tool-map-proxy.js";
 import type { McpServerStub } from "./types.js";
 
@@ -10,5 +11,6 @@ export function defineMcpStub(
   const initial = Object.fromEntries(
     toolNames.map((name) => [name, createMockCallable(`${id}.${name}`)]),
   );
-  return { id, tools: createToolMapProxy(id, initial) };
+  const tools = createToolMapProxy(id, initial);
+  return { id, tools, resetAll: createResetAllHandler(tools) };
 }

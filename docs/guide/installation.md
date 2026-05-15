@@ -1,3 +1,7 @@
+---
+description: "Install @testingai/testai, MCP stub packages, and preset project packages from npm—what to add for agents, mocks, and stack fixtures."
+---
+
 # Installation
 
 TestAI is published as scoped npm packages from this monorepo. You only install what you need.

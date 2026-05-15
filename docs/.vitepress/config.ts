@@ -1,17 +1,93 @@
 import { defineConfig } from "vitepress";
+import type { HeadConfig, PageData } from "vitepress";
+
+const SITE_ORIGIN = "https://testingai.ai";
+const SITE_NAME = "TestAI";
+const DEFAULT_DESCRIPTION =
+  "TypeScript testing helpers for AI-related developer artifacts: agents, projects, MCP vendor stubs, and harness composition.";
+const OG_IMAGE = `${SITE_ORIGIN}/logo.png`;
+
+function pageCanonical(relativePath: string): string {
+  const slug = relativePath.replace(/\.md$/, "");
+  if (slug === "index") {
+    return `${SITE_ORIGIN}/`;
+  }
+  return `${SITE_ORIGIN}/${slug}.html`;
+}
+
+function socialHead(pageData: PageData): HeadConfig[] {
+  const url = pageCanonical(pageData.relativePath);
+  const description = pageData.description || DEFAULT_DESCRIPTION;
+  const socialTitle =
+    pageData.frontmatter.layout === "home"
+      ? SITE_NAME
+      : `${pageData.title} | ${SITE_NAME}`;
+  return [
+    ["link", { rel: "canonical", href: url }],
+    ["meta", { property: "og:url", content: url }],
+    ["meta", { property: "og:title", content: socialTitle }],
+    ["meta", { property: "og:description", content: description }],
+    ["meta", { property: "og:type", content: "website" }],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+    ["meta", { name: "twitter:title", content: socialTitle }],
+    ["meta", { name: "twitter:description", content: description }],
+    ["meta", { name: "twitter:image", content: OG_IMAGE }],
+  ];
+}
 
 export default defineConfig({
-  title: "TestAI",
-  description:
-    "TypeScript testing helpers for AI-related developer artifacts: agents, projects, MCP vendor stubs, and harness composition.",
+  title: SITE_NAME,
+  description: DEFAULT_DESCRIPTION,
   lang: "en-US",
   head: [
     ["meta", { name: "theme-color", content: "#004A7C" }],
+    ["meta", { name: "robots", content: "index, follow" }],
+    ["meta", { name: "keywords", content: "TestAI, testing, TypeScript, MCP, AI agents, Vitest, test harness, Claude Code" }],
+    ["meta", { property: "og:site_name", content: SITE_NAME }],
+    ["meta", { property: "og:locale", content: "en_US" }],
+    ["meta", { property: "og:image", content: OG_IMAGE }],
+    ["meta", { property: "og:image:alt", content: `${SITE_NAME} logo` }],
     ["link", { rel: "icon", href: "/favicon.ico", sizes: "any" }],
     ["link", { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "32x32" }],
     ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
-    ["meta", { property: "og:image", content: "https://testingai.ai/logo.png" }],
   ],
+  sitemap: {
+    hostname: SITE_ORIGIN,
+  },
+  transformPageData(pageData) {
+    const head = [...(pageData.frontmatter.head ?? []), ...socialHead(pageData)];
+    return {
+      frontmatter: {
+        ...pageData.frontmatter,
+        head,
+      },
+    };
+  },
+  transformHead(ctx) {
+    if (ctx.page !== "index.md") {
+      return;
+    }
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_ORIGIN,
+      description: ctx.description || DEFAULT_DESCRIPTION,
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_ORIGIN,
+        logo: { "@type": "ImageObject", url: OG_IMAGE },
+      },
+    };
+    return [
+      [
+        "script",
+        { type: "application/ld+json" },
+        JSON.stringify(jsonLd),
+      ] as HeadConfig,
+    ];
+  },
   themeConfig: {
     logo: "/logo-icon.png",
     nav: [

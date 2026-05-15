@@ -1,3 +1,7 @@
+---
+description: Claude Code and other agent backends in TestAI—claudeCode(), env vars, and how agents attach to createTestingEnv.
+---
+
 # Agents
 
 Agents describe **which product or CLI** backs a testing run (Claude Code today; more kinds later).
