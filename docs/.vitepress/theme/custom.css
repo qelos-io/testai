@@ -2,14 +2,14 @@
  * TestAI docs — calm teal accent, readable contrast.
  */
 :root {
-  --vp-c-brand-1: #0d9488;
-  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-1: #004a7c;
+  --vp-c-brand-2: #26a69a;
   --vp-c-brand-3: #2dd4bf;
-  --vp-c-brand-soft: rgba(13, 148, 136, 0.14);
+  --vp-c-brand-soft: rgba(0, 74, 124, 0.12);
 }
 
 .VPHero .heading .name {
-  background: linear-gradient(120deg, var(--vp-c-brand-1) 0%, #6366f1 100%);
+  background: linear-gradient(120deg, var(--vp-c-brand-1) 0%, #f0a030 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -17,4 +17,26 @@
 
 .VPHero .image-bg {
   opacity: 0.35;
+}
+
+.home-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 960px;
+  margin: -0.5rem auto 0;
+  padding: 0 24px;
+}
+
+.doc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-badges img {
+  height: 20px;
+  display: block;
 }

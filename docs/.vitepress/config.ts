@@ -4,12 +4,16 @@ export default defineConfig({
   title: "TestAI",
   description:
     "TypeScript testing helpers for AI-related developer artifacts: agents, projects, MCP vendor stubs, and harness composition.",
+  lang: "en-US",
   head: [
-    ["meta", { name: "theme-color", content: "#0d9488" }],
-    ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
+    ["meta", { name: "theme-color", content: "#004A7C" }],
+    ["link", { rel: "icon", href: "/favicon.ico", sizes: "any" }],
+    ["link", { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "32x32" }],
+    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
+    ["meta", { property: "og:image", content: "https://testingai.ai/logo.png" }],
   ],
   themeConfig: {
-    logo: "/logo.svg",
+    logo: "/logo-icon.png",
     nav: [
       { text: "Guide", link: "/guide/getting-started" },
       { text: "MCP", link: "/guide/mcp-stubs" },
@@ -57,6 +61,10 @@ export default defineConfig({
     },
     search: {
       provider: "local",
+    },
+    editLink: {
+      pattern:
+        "https://github.com/qelos-io/testai/edit/main/docs/:path",
     },
   },
 });

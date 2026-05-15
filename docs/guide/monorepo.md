@@ -10,7 +10,7 @@ The GitHub repository is a **npm workspaces** monorepo. Paths below are relative
 
 ## Documentation site
 
-This VitePress site lives under **`docs/`** (package **`@testingai/docs`**, private). Run **`npm run docs:dev`** from the repo root after installing dependencies.
+This VitePress site lives under **`docs/`** (package **`@testingai/docs`**, private). It is published at **[https://testingai.ai](https://testingai.ai)**. Run **`npm run docs:dev`** from the repo root after installing dependencies.
 
 ## Publishing
 
