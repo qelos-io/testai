@@ -34,6 +34,7 @@ Each **`@testingai/pkg-*`** package exports a **zero-argument** factory that ret
 npm install @testingai/pkg-nuxt
 npm install @testingai/pkg-react
 npm install @testingai/pkg-fastapi
+npm install @testingai/pkg-golang
 ```
 
 ## Peer test runners

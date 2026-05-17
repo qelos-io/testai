@@ -1,5 +1,5 @@
 ---
-description: "@testingai/pkg-react, pkg-nuxt, pkg-fastapi—preset TestProject factories for React, Nuxt, and FastAPI fixtures without passing cwd."
+description: "@testingai/pkg-react, pkg-nuxt, pkg-fastapi, pkg-golang—preset TestProject factories for React, Nuxt, FastAPI, and Go fixtures without passing cwd."
 ---
 
 # Preset projects (`@testingai/pkg-*`)
@@ -13,6 +13,7 @@ description: "@testingai/pkg-react, pkg-nuxt, pkg-fastapi—preset TestProject f
 | **`@testingai/pkg-react`** | **`reactProject()`** | `react` |
 | **`@testingai/pkg-nuxt`** | **`nuxtProject()`** | `nuxt` |
 | **`@testingai/pkg-fastapi`** | **`fastapiProject()`** | `fastapi` |
+| **`@testingai/pkg-golang`** | **`golangProject()`** | `golang` |
 
 Each package re-exports common project types (**`TestProject`**, **`CreateProjectOptions`**, …) from **`@testingai/testai`** for convenience.
 
