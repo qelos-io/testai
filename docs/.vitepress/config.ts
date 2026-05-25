@@ -1,5 +1,6 @@
 import { defineConfig } from "vitepress";
 import type { HeadConfig, PageData } from "vitepress";
+import llmstxt from "vitepress-plugin-llms";
 
 const SITE_ORIGIN = "https://testingai.ai";
 const SITE_NAME = "TestAI";
@@ -54,6 +55,15 @@ export default defineConfig({
   sitemap: {
     hostname: SITE_ORIGIN,
   },
+  vite: {
+    plugins: [
+      llmstxt({
+        domain: SITE_ORIGIN,
+        description: DEFAULT_DESCRIPTION,
+        title: SITE_NAME,
+      }),
+    ],
+  },
   transformPageData(pageData) {
     const head = [...(pageData.frontmatter.head ?? []), ...socialHead(pageData)];
     return {
@@ -92,6 +102,7 @@ export default defineConfig({
     logo: "/logo-icon.png",
     nav: [
       { text: "Guide", link: "/guide/getting-started" },
+      { text: "Examples", link: "/guide/examples" },
       { text: "MCP", link: "/guide/mcp-stubs" },
       { text: "Preset projects", link: "/guide/preset-projects" },
       {
@@ -105,6 +116,7 @@ export default defineConfig({
         items: [
           { text: "Getting started", link: "/guide/getting-started" },
           { text: "Installation", link: "/guide/installation" },
+          { text: "Examples", link: "/guide/examples" },
         ],
       },
       {
@@ -114,6 +126,7 @@ export default defineConfig({
           { text: "Projects & fixtures", link: "/guide/projects" },
           { text: "Agents", link: "/guide/agents" },
           { text: "Vendor MCP stubs", link: "/guide/mcp-stubs" },
+          { text: "Built-in tools", link: "/guide/builtin-tools" },
           { text: "Preset projects (pkg-*)", link: "/guide/preset-projects" },
         ],
       },

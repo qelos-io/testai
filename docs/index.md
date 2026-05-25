@@ -7,7 +7,7 @@ hero:
   text: Test harnesses for AI-native codebases
   tagline: Compose agents, workspace fixtures, and MCP stubs in TypeScript — framework-agnostic (Vitest, Jest, Node test runner, …).
   image:
-    src: /logo-icon.png
+    src: /logo.png
     alt: TestAI
   actions:
     - theme: brand

@@ -15,6 +15,12 @@ export type MockCallable<TArgs extends any[] = any[], TReturn = unknown> = ((
 ) => TReturn) & {
   readonly callCount: number;
   readonly calls: ReadonlyArray<TArgs>;
+  /**
+   * `true` once `mockImplementation` or `mockReturnValue` has set behavior;
+   * resets to `false` on `reset()`. Used by the harness to decide whether to
+   * substitute a built-in tool call with the mock's return (vs. pass through).
+   */
+  readonly hasImplementation: boolean;
   toBeCalled(times: number): void;
   reset(): void;
   mockImplementation(
@@ -72,6 +78,13 @@ export function createMockCallable<
     configurable: true,
     get(): ReadonlyArray<TArgs> {
       return calls;
+    },
+  });
+  Object.defineProperty(fn, "hasImplementation", {
+    enumerable: true,
+    configurable: true,
+    get(): boolean {
+      return impl !== undefined;
     },
   });
   Object.defineProperty(fn, "toBeCalled", {

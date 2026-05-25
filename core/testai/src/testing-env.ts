@@ -29,6 +29,13 @@ export interface CreateTestingEnvOptions {
   skills?: readonly unknown[];
   mcp?: readonly McpServerStub[];
   /**
+   * Mockable stub for Claude Code's built-in tools (`Read`, `Write`, `Bash`,
+   * `WebFetch`, …). Build with `claudeBuiltins()`; tools without a
+   * `mockImplementation` pass through to the real tool. The harness wires the
+   * stub through a PreToolUse hook for tool-result substitution.
+   */
+  builtins?: McpServerStub;
+  /**
    * Subagent markdown specs `{ name, content }` written to `.claude/agents/<name>.md`.
    * Harness {@link Agent} values (`kind: "claude-code"`) are ignored for layout.
    */
@@ -124,6 +131,7 @@ async function createTestingEnv(
             agent,
             cwd: options.project.cwd,
             mcp,
+            builtins: options.builtins,
             skills: skillsForHarness,
             prompt,
             queryTimeoutMs: options.queryTimeoutMs,

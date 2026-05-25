@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "vitepress": "^2.0.0-alpha.17",
+    "vitepress-plugin-llms": "^1.13.0",
     "vue": "^3.5.27"
   }
 }

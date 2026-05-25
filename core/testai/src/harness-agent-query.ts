@@ -3,6 +3,7 @@ import {
   createSdkMcpServer,
   query,
   tool,
+  type HookCallback,
   type Options,
   type SDKFilesPersistedEvent,
   type SDKMessage,
@@ -21,6 +22,10 @@ import {
   TESTAI_HARNESS_QUERY_TIMEOUT_MS_ENV,
 } from "./agents/claude-code.js";
 import type { ClaudeCodeAgent } from "./agents/types.js";
+import {
+  buildBuiltinPreToolUseHook,
+  type PreToolUseHookInputLike,
+} from "./builtins/pretooluse-hook.js";
 import {
   classifyPersistedFiles,
   snapshotFiles,
@@ -290,6 +295,7 @@ export async function runClaudeHarnessQuery(params: {
   readonly agent: ClaudeCodeAgent;
   readonly cwd: string;
   readonly mcp: readonly McpServerStub[];
+  readonly builtins?: McpServerStub;
   readonly skills?: readonly unknown[];
   readonly prompt: string;
   readonly queryTimeoutMs?: number;
@@ -356,6 +362,18 @@ export async function runClaudeHarnessQuery(params: {
     for (const m of split.modified) modified.add(m);
   };
 
+  const builtinHookImpl = buildBuiltinPreToolUseHook(params.builtins);
+  const builtinHook: HookCallback | undefined =
+    builtinHookImpl === undefined
+      ? undefined
+      : (async (input) => {
+          const adapted =
+            input as unknown as PreToolUseHookInputLike;
+          return (await builtinHookImpl(adapted)) as Awaited<
+            ReturnType<HookCallback>
+          >;
+        });
+
   try {
     const queryOptions: Options = {
       cwd: params.cwd,
@@ -371,6 +389,9 @@ export async function runClaudeHarnessQuery(params: {
         : {}),
       ...(model ? { model } : {}),
       ...(sdkSkillNames ? { skills: sdkSkillNames } : {}),
+      ...(builtinHook
+        ? { hooks: { PreToolUse: [{ hooks: [builtinHook] }] } }
+        : {}),
     };
 
     const buildStallDiagnostics = (

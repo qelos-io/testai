@@ -61,3 +61,16 @@ export type {
 } from "./mcp/index.js";
 
 export { emptyQueryResult } from "./query-result.js";
+
+export {
+  CLAUDE_BUILTIN_BASH_TOOLS,
+  CLAUDE_BUILTIN_FS_TOOLS,
+  CLAUDE_BUILTIN_HTTP_TOOLS,
+  CLAUDE_BUILTIN_TOOL_NAMES,
+  CLAUDE_BUILTINS_ID,
+  claudeBuiltins,
+} from "./builtins/index.js";
+export type {
+  ClaudeBuiltinsOptions,
+  ClaudeBuiltinToolName,
+} from "./builtins/index.js";
