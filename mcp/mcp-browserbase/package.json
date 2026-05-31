@@ -1,0 +1,28 @@
+{
+  "name": "@testingai/mcp-browserbase",
+  "version": "0.1.0",
+  "description": "Call-tracking stubs for Browserbase MCP tools (hosted Browserbase MCP surface).",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@testingai/testai": "0.1.0"
+  }
+}
