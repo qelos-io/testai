@@ -1,5 +1,5 @@
 ---
-description: Mock MCP servers for tests—Datadog, Slack, Figma, Linear stubs, tool catalogs, and asserting which tools were invoked without network I/O.
+description: Mock MCP servers for tests—Datadog, Slack, Figma, Linear, Browserbase stubs, tool catalogs, and asserting which tools were invoked without network I/O.
 ---
 
 # Vendor MCP stubs
@@ -14,6 +14,7 @@ description: Mock MCP servers for tests—Datadog, Slack, Figma, Linear stubs, t
 | **`@testingai/mcp-slack`** | **`slack`** | `slack` | `SLACK_MCP_TOOLS` — [Slack MCP](https://docs.slack.dev/ai/mcp-server/) |
 | **`@testingai/mcp-figma`** | **`figma`** | `figma` | `FIGMA_MCP_TOOLS` — [Figma tools & prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) |
 | **`@testingai/mcp-linear`** | **`linear`** | `linear` | `LINEAR_MCP_TOOLS` — common Linear MCP surface |
+| **`@testingai/mcp-browserbase`** | **`browserbase`** | `browserbase` | `BROWSERBASE_MCP_TOOLS` — [Browserbase MCP tools](https://github.com/browserbase/mcp-server-browserbase#tools) |
 
 ## Usage with `TestAI`
 
